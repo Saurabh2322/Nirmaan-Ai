@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Nirmaan Case Study — Scoring</title>
+  <style>
+    body{font-family: Arial, sans-serif; max-width:900px;margin:2rem auto;padding:1rem}
+    textarea{width:100%;height:220px}
+    pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}
+    .btn{padding:8px 12px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h1>Scoring(Nirmaan Case Study)</h1>
+  <p>Paste transcript below and click <strong>Score</strong>. The app reads the rubric from the case study upload path: <code>Case study for interns.xlsx</code></p>
+  <textarea id="transcript" placeholder="Paste transcript here..."></textarea>
+  <br/><br/>
+  <button id="scoreBtn" class="btn">Score</button>
+  <h2>Result</h2>
+  <pre id="result">(no result yet)</pre>
+
+  <script>
+    document.getElementById('scoreBtn').addEventListener('click', async () => {
+      const t = document.getElementById('transcript').value;
+      if(!t){alert('Paste a transcript first');return}
+      try{
+        const res = await fetch('/score', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({transcript: t})});
+        const j = await res.json();
+        document.getElementById('result').textContent = JSON.stringify(j, null, 2);
+      }catch(e){
+        document.getElementById('result').textContent = 'Error: ' + e.toString();
+      }
+    });
+  </script>
+</body>
+</html>

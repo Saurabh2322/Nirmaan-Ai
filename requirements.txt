@@ -1,0 +1,8 @@
+flask
+pandas
+openpyxl
+scikit-learn
+rapidfuzz
+sentence-transformers
+torch
+gunicorn
